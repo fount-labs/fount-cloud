@@ -75,7 +75,7 @@ container `coordinator-a`.
 | Container `forwarder` | no | **added** | Edge v0.12.0's image, `egress-forward`, `EGRESS_ROUTES` to the bucket. |
 | Shim `/v0/*` | yes | **dropped** | The test API. Step 9's check: `/v0/` answers 404. |
 | Shim `/control/backup` | no | **added** | fount-broker v0.8.6's `GET /control/backup`, used by step 10. Behind the control token. |
-| Coordinator image | v0.8.6 | `TODO(G)` | The step-5 fount-broker release (prod policy pins). v0.8.6 is the candidate. |
+| Coordinator image | v0.8.6 | v0.9.2 `sha256:a9a2cf12…` | `TODO(G)`: repin to step 11's broker release (prod policy pins) so it and Desktop's broker share a tag. |
 | `cvm-version`, `cpus`, `memory`, healthcheck | 0.14.19, 4, 16384 | same | |
 
 ## Secrets

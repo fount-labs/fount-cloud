@@ -76,12 +76,10 @@ volumes:
 
 containers:
   - name: coordinator
-    # Candidate: fount-broker v0.8.6's coordinator,
-    # ghcr.io/fount-labs/fount-broker/coordinator@sha256:c6320901d59130634e134244cca644bf6d3f11da23e08cbec612f652203822be
-    # (what coordinator-a runs). The pin must be the step-5 release, the one
-    # that sets internal/policy/cloud.go's prod pins, so the coordinator and
-    # Desktop's broker come from one tag.
-    image: "TODO(G): ghcr.io/fount-labs/fount-broker/coordinator@sha256:<step 5 release>"
+    # fount-broker v0.9.2's coordinator. TODO(G): step 11's broker release
+    # sets internal/policy/cloud.go's prod pins; repin this to that tag's
+    # coordinator so the coordinator and Desktop's broker come from one tag.
+    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:a9a2cf123b681c7566c421d3aaaf54f47d3437021e03cdbe50f33fa35aa6db4a"
     networks: [coordinator-out, internal]
     keys: [fount-link, job-signing, fount-client, transfer]
     attestation: true

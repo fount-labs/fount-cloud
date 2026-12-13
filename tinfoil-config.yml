@@ -76,10 +76,11 @@ volumes:
 
 containers:
   - name: coordinator
-    # fount-broker v0.9.2's coordinator. TODO(G): step 11's broker release
-    # sets internal/policy/cloud.go's prod pins; repin this to that tag's
-    # coordinator so the coordinator and Desktop's broker come from one tag.
-    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:a9a2cf123b681c7566c421d3aaaf54f47d3437021e03cdbe50f33fa35aa6db4a"
+    # fount-broker v0.10.8's coordinator, the test coordinator's too. TODO(G):
+    # the broker release with internal/policy/cloud.go's prod pins (fount-broker
+    # prod/cloud-origin); repin this to that tag's coordinator so the
+    # coordinator and Desktop's broker come from one tag.
+    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:2d239c02ce55ec7984de85ad60fb1813db3e51ac11cc457cf29aa8caef9bad0f"
     networks: [coordinator-out, internal]
     keys: [fount-link, job-signing, fount-client, transfer]
     attestation: true
@@ -94,6 +95,10 @@ containers:
       - "16" # the runner's fount-supervisor --max-jobs
       - "--account-jobs"
       - "12" # one account's Tinfoil key: about 3-6 model calls a minute a job
+      # The oldest fount-labs/fount-cloud-runner-prod release a runner may run,
+      # so a rollback to an older runner release can't take jobs.
+      - "--runner-min-tag"
+      - "v0.1.0"
       # The wrapping key from the Cloud vault pair, in memory only. While no
       # vault answers, /status says "waiting" and nothing loads.
       - "--wrapping-key"
@@ -110,6 +115,10 @@ containers:
       # takes a generation, and backups count in the vault.
       - "--coordinator-authority-key"
       - "TODO(G): the Cloud vault pair's GENERATION_AUTHORITY_KEY (step 4.7)"
+      # Counter version 2: each security change counted bound to its state.
+      # Both Cloud vaults are made from a v2 image, so it's on from the first
+      # release; without it broker H2 is open (runbook, "Ship order" 4).
+      - "--counter-states"
       - "--client-listen"
       - "0.0.0.0:8792"
       - "--client-audience"
@@ -124,8 +133,13 @@ containers:
       # /control/runners.
       - "--team-runner-stage"
       - "prod"
-      # Workers' mail from the mail edge, under this boot's generation.
+      # Workers' mail from the mail edge, under this boot's generation. The
+      # prod edge, as the defaults are; named so the measured config says so.
       - "--mail"
+      - "--mail-edge-host"
+      - "edge.fount.containers.tinfoil.dev"
+      - "--mail-edge-repo"
+      - "fount-labs/fount-mail-edge"
       - "--mail-entitlements"
       - "https://ux3n2ri979.execute-api.us-east-1.amazonaws.com/prod/" # TODO(G): confirm, as on the allowlist
       # Firm teams' subscriptions (POST coordinator/team-entitlement), and the
@@ -180,7 +194,7 @@ containers:
   # edge's healthcheck works for a forwarder alone (fount-mail-edge
   # cmd/edge/main.go, forward()).
   - name: forwarder
-    image: "ghcr.io/fount-labs/fount-mail-edge@sha256:46d60b71cd3bbe54bbb782c518c3a8a9e20cffdc7c5822f0c68a470b37208c93" # fount-mail-edge v0.12.0, every container's digest in that tag's tinfoil-config.yml
+    image: "ghcr.io/fount-labs/fount-mail-edge@sha256:17fb73ce26fbbbde30603b6bf849f26ec8408290d20d9c517ca18602eaa5ac56" # fount-mail-edge v0.14.0 (prod's), every container's digest in that tag's tinfoil-config.yml
     networks: [internal, storage]
     command: ["egress-forward"]
     restart: always

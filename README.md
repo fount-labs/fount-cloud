@@ -42,7 +42,7 @@ v0.10.8), container `coordinator-a`.
 | `--dir /state` | yes | kept | The state on the encrypted disk. |
 | `--runners-dial-in` | yes | kept | A coordinator's measured allowlist can't name a runner that may be stopped (one unresolvable name fails the whole list), so runners dial in on `/fount-link`. |
 | `--runners 1` | yes | kept | One pool runner, `runner-pool`. Team runners come on top. |
-| `--slots 16` | yes | kept | Matches the runner's `fount-supervisor --max-jobs 16`. |
+| `--slots 8` | 16 | 8 | Matches the prod runner's `fount-supervisor --max-jobs 8` (4 cores / 16 GB, fount `m4-cloud-runners.md` §5.2). |
 | `--account-jobs 12` | yes | kept | One account's Tinfoil key's rate limit. |
 | `--runner-min-tag v0.1.0` | no | **added** | The oldest `fount-cloud-runner-prod` release a runner may run, so rolling the runner back past it takes no jobs. |
 | `--wrapping-key dev` | yes | **dropped**, `vault` | Dev makes the key at boot on the volume; vault mode holds the Cloud pair's key in memory only and refuses `--test-api`. |

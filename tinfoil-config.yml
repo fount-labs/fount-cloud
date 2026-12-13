@@ -94,7 +94,7 @@ containers:
       - "--slots"
       - "8" # the runner's fount-supervisor --max-jobs: 4 cores / 16 GB (fount m4-cloud-runners.md §5.2)
       - "--account-jobs"
-      - "12" # one account's Tinfoil key: about 3-6 model calls a minute a job
+      - "4" # half the pool's 8 slots, so one busy account can't hold all of them; its Tinfoil key allows more
       # The oldest fount-labs/fount-cloud-runner-prod release a runner may run,
       # so a rollback to an older runner release can't take jobs.
       - "--runner-min-tag"

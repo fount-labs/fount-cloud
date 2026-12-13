@@ -78,7 +78,7 @@ v0.10.8), container `coordinator-a`.
 | Container `forwarder` | no | **added** | Edge v0.14.0's image (prod's), `egress-forward`, `EGRESS_ROUTES` to the bucket. |
 | Shim `/v0/*` | yes | **dropped** | The test API. Step 9's check: `/v0/` answers 404. |
 | Shim `/control/backup` | no | **added** | fount-broker v0.8.6's `GET /control/backup`, used by step 10. Behind the control token. |
-| Coordinator image | v0.10.8 `sha256:2d239c02…` | the same | `TODO(G)`: repin to the broker release carrying the prod policy pins (fount-broker `prod/cloud-origin`) so it and Desktop's broker share a tag. |
+| Coordinator image | v0.10.8 `sha256:2d239c02…` | v0.11.0 `sha256:fce0a31e…` | The release whose `internal/policy/cloud.go` pins this coordinator, so it and Desktop's broker share a tag. |
 | `cvm-version`, `cpus`, `memory`, healthcheck | 0.14.19, 4, 16384 | same | |
 
 ## Secrets

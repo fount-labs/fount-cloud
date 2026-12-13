@@ -57,7 +57,7 @@ networks:
       - edge.fount.containers.tinfoil.dev
       # Prod fount-infra (FountInfraStack-prod's ApiUrl): Cloud mailboxes'
       # entitlements (--mail-entitlements) and firm teams' billing (--team-billing).
-      - ux3n2ri979.execute-api.us-east-1.amazonaws.com # TODO(G): confirm after step 6 that POST coordinator/mail-entitlement and coordinator/team-entitlement answer here
+      - ux3n2ri979.execute-api.us-east-1.amazonaws.com # FountInfraStack-prod's ApiUrl; coordinator/mail-entitlement and coordinator/team-entitlement deployed (checked 2026-12-13)
   # Closed: the coordinator reaches the S3 forwarder here and nothing else.
   internal: {}
   # The forwarder only. S3 doesn't work through an allowlist: it reaches S3
@@ -76,11 +76,9 @@ volumes:
 
 containers:
   - name: coordinator
-    # fount-broker v0.10.8's coordinator, the test coordinator's too. TODO(G):
-    # the broker release with internal/policy/cloud.go's prod pins (fount-broker
-    # prod/cloud-origin); repin this to that tag's coordinator so the
-    # coordinator and Desktop's broker come from one tag.
-    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:2d239c02ce55ec7984de85ad60fb1813db3e51ac11cc457cf29aa8caef9bad0f"
+    # fount-broker v0.11.0's coordinator: the release whose internal/policy/cloud.go
+    # pins this coordinator, so the coordinator and Desktop's broker come from one tag.
+    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:fce0a31eb57473173613ace47dc0c6865dce9c88fa4e9488d0a713451fcaa5c6"
     networks: [coordinator-out, internal]
     keys: [fount-link, job-signing, fount-client, transfer]
     attestation: true
@@ -141,12 +139,12 @@ containers:
       - "--mail-edge-repo"
       - "fount-labs/fount-mail-edge"
       - "--mail-entitlements"
-      - "https://ux3n2ri979.execute-api.us-east-1.amazonaws.com/prod/" # TODO(G): confirm, as on the allowlist
+      - "https://ux3n2ri979.execute-api.us-east-1.amazonaws.com/prod/"
       # Firm teams' subscriptions (POST coordinator/team-entitlement), and the
       # admin and seat statements Desktop takes to fount-infra's team billing.
       # A team pays for itself; until it does its email agents take no jobs.
       - "--team-billing"
-      - "https://ux3n2ri979.execute-api.us-east-1.amazonaws.com/prod/" # TODO(G): confirm, as on the allowlist
+      - "https://ux3n2ri979.execute-api.us-east-1.amazonaws.com/prod/"
       # Backups of the volume to S3, through the forwarder below. The bucket's
       # credentials come from the vault (vaultctl import-s3), never from $AWS_*,
       # which vault mode refuses. Defaults: every 5 minutes when changed, kept

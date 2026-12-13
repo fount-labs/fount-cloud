@@ -34,8 +34,8 @@ The enclave runs two images, pinned by digest in `tinfoil-config.yml`:
 
 ## Every flag, against the test coordinator
 
-The test coordinator is `fount-labs/fount-cloud-coordinator` at `29998ea` (fount-broker v0.8.6),
-container `coordinator-a`.
+The test coordinator is `fount-labs/fount-cloud-coordinator` at `f5bb29b` (v0.8.10, fount-broker
+v0.10.8), container `coordinator-a`.
 
 | Flag / setting | Test | Here | Why |
 |---|---|---|---|
@@ -44,10 +44,12 @@ container `coordinator-a`.
 | `--runners 1` | yes | kept | One pool runner, `runner-pool`. Team runners come on top. |
 | `--slots 16` | yes | kept | Matches the runner's `fount-supervisor --max-jobs 16`. |
 | `--account-jobs 12` | yes | kept | One account's Tinfoil key's rate limit. |
+| `--runner-min-tag v0.1.0` | no | **added** | The oldest `fount-cloud-runner-prod` release a runner may run, so rolling the runner back past it takes no jobs. |
 | `--wrapping-key dev` | yes | **dropped**, `vault` | Dev makes the key at boot on the volume; vault mode holds the Cloud pair's key in memory only and refuses `--test-api`. |
 | `--vaults`, `--vault-repo` | no | **added** | `cloud-vault-a`/`-b`, checked against `fount-labs/fount-cloud-vault`. |
 | `--keyset-commitment` | no | **added**, `TODO(G)` | The vaults' `KEYSET_COMMITMENT`, step 4.4. |
 | `--coordinator-authority-key` | no | **added**, `TODO(G)` | The vaults' `GENERATION_AUTHORITY_KEY`, step 4.7. Required for backups and for `--mail` in vault mode. |
+| `--counter-states` | no | **added** | Counter version 2. Both Cloud vaults are made from a v2 image, so it's on from the first release (runbook, "Ship order" 4). |
 | `--test-api` | yes | **dropped** | The bearer-token route to workers. Test data only; vault mode refuses it. |
 | `--listen 127.0.0.1:8790` | yes | **dropped** | The dev API's address, used only with `--wrapping-key dev`. |
 | `--client-listen 0.0.0.0:8792` | yes | kept | The one port the shim reaches. |
@@ -55,6 +57,7 @@ container `coordinator-a`.
 | `--cloud-credentials-only` | yes | kept | Hour-long Cloud credentials only, so a revoked device or a lapsed account is out within the hour. |
 | `--team-runner-stage` | `dev` | `prod` | Team runners are `runner-prod-tm-<24 hex>`, which prod fount-infra's team-runner Lambda names and its admin key is scoped to. |
 | `--mail` | yes | kept | Workers' mail from the edge, under this boot's generation. |
+| `--mail-edge-host`, `--mail-edge-repo` | the dev edge, `fount-mail-edge-dev` | `edge.fount.containers.tinfoil.dev`, `fount-labs/fount-mail-edge` | The prod edge. These are the defaults; named so the measured config says so. |
 | `--mail-generation-authority env:FOUNT_MAIL_GENERATION_AUTHORITY` | yes | **dropped** | The dev seed standing in for the vault pair; it works only with `--wrapping-key dev`. Here generations come from the vaults. |
 | `--volume state` | yes | kept | The coordinator opens the disk itself; here the key derives from the wrapping key, not the dev seed. |
 | `--mail-entitlements` | dev `v5yqocwk2b` | prod `ux3n2ri979`, `TODO(G)` | Prod fount-infra's ApiUrl (fount-infra `docs/internal/signing-key-trust-anchor.md`). Prod fount-infra is old (blocker 7); confirm after step 6. |
@@ -72,10 +75,10 @@ container `coordinator-a`.
 | Attested key `transfer` (x25519) | no | **added** | The vaults seal the keyset and S3 credentials to it. |
 | Networks `internal`, `storage` | no | **added** | The forwarder's path to S3 (an allowlist reaches S3 about 1 time in 30). |
 | Allowlist | edge, dev fount-infra | both vaults, edge, prod fount-infra | Every name must resolve at deploy, so the vaults and the edge run first. |
-| Container `forwarder` | no | **added** | Edge v0.12.0's image, `egress-forward`, `EGRESS_ROUTES` to the bucket. |
+| Container `forwarder` | no | **added** | Edge v0.14.0's image (prod's), `egress-forward`, `EGRESS_ROUTES` to the bucket. |
 | Shim `/v0/*` | yes | **dropped** | The test API. Step 9's check: `/v0/` answers 404. |
 | Shim `/control/backup` | no | **added** | fount-broker v0.8.6's `GET /control/backup`, used by step 10. Behind the control token. |
-| Coordinator image | v0.8.6 | v0.9.2 `sha256:a9a2cf12…` | `TODO(G)`: repin to step 11's broker release (prod policy pins) so it and Desktop's broker share a tag. |
+| Coordinator image | v0.10.8 `sha256:2d239c02…` | the same | `TODO(G)`: repin to the broker release carrying the prod policy pins (fount-broker `prod/cloud-origin`) so it and Desktop's broker share a tag. |
 | `cvm-version`, `cpus`, `memory`, healthcheck | 0.14.19, 4, 16384 | same | |
 
 ## Secrets

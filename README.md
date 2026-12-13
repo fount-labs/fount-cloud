@@ -47,8 +47,8 @@ v0.10.8), container `coordinator-a`.
 | `--runner-min-tag v0.1.0` | no | **added** | The oldest `fount-cloud-runner-prod` release a runner may run, so rolling the runner back past it takes no jobs. |
 | `--wrapping-key dev` | yes | **dropped**, `vault` | Dev makes the key at boot on the volume; vault mode holds the Cloud pair's key in memory only and refuses `--test-api`. |
 | `--vaults`, `--vault-repo` | no | **added** | `cloud-vault-a`/`-b`, checked against `fount-labs/fount-cloud-vault`. |
-| `--keyset-commitment` | no | **added**, `TODO(G)` | The vaults' `KEYSET_COMMITMENT`, step 4.4. |
-| `--coordinator-authority-key` | no | **added**, `TODO(G)` | The vaults' `GENERATION_AUTHORITY_KEY`, step 4.7. Required for backups and for `--mail` in vault mode. |
+| `--keyset-commitment` | no | **added**, `7dec0bf5…` | The vaults' `KEYSET_COMMITMENT`, step 4.4. |
+| `--coordinator-authority-key` | no | **added**, `1wO0nULe…` | The vaults' `GENERATION_AUTHORITY_KEY`, step 4.7. Required for backups and for `--mail` in vault mode. |
 | `--counter-states` | no | **added** | Counter version 2. Both Cloud vaults are made from a v2 image, so it's on from the first release (runbook, "Ship order" 4). |
 | `--test-api` | yes | **dropped** | The bearer-token route to workers. Test data only; vault mode refuses it. |
 | `--listen 127.0.0.1:8790` | yes | **dropped** | The dev API's address, used only with `--wrapping-key dev`. |
@@ -60,8 +60,8 @@ v0.10.8), container `coordinator-a`.
 | `--mail-edge-host`, `--mail-edge-repo` | the dev edge, `fount-mail-edge-dev` | `edge.fount.containers.tinfoil.dev`, `fount-labs/fount-mail-edge` | The prod edge. These are the defaults; named so the measured config says so. |
 | `--mail-generation-authority env:FOUNT_MAIL_GENERATION_AUTHORITY` | yes | **dropped** | The dev seed standing in for the vault pair; it works only with `--wrapping-key dev`. Here generations come from the vaults. |
 | `--volume state` | yes | kept | The coordinator opens the disk itself; here the key derives from the wrapping key, not the dev seed. |
-| `--mail-entitlements` | dev `v5yqocwk2b` | prod `ux3n2ri979`, `TODO(G)` | Prod fount-infra's ApiUrl (fount-infra `docs/internal/signing-key-trust-anchor.md`). Prod fount-infra is old (blocker 7); confirm after step 6. |
-| `--team-billing` | dev `v5yqocwk2b` | prod `ux3n2ri979`, `TODO(G)` | As above. |
+| `--mail-entitlements` | dev `v5yqocwk2b` | prod `ux3n2ri979` | Prod fount-infra's ApiUrl (fount-infra `docs/internal/signing-key-trust-anchor.md`); its coordinator routes checked 2026-12-13. |
+| `--team-billing` | dev `v5yqocwk2b` | prod `ux3n2ri979` | As above. |
 | `--backup-bucket`, `--backup-region`, `--backup-forwarder` | no | **added** | `fount-coordinator-backup-063207099341`, `us-east-1`, `forwarder:9001` (fount-broker `docs/backups.md`, "Infrastructure checklist"). Credentials from the vault; `$AWS_*` is refused in vault mode. |
 | `--backup-interval`, `--backup-retention` | no | defaults | 5 minutes, 30 days. 30 + the bucket's 45 noncurrent days = 75, under `MaxRestoreAge` (80). |
 | `--backup-delete-mail` | no | not set | The edge keeps mail; a restore can replay it. |

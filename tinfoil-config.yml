@@ -107,12 +107,12 @@ containers:
       - "fount-labs/fount-cloud-vault"
       # The vaults' KEYSET_COMMITMENT, from cloud-vault-a's /generate (step 4.4).
       - "--keyset-commitment"
-      - "TODO(G): the Cloud vault pair's KEYSET_COMMITMENT (step 4.4)"
+      - "7dec0bf5a90f171cecc73f2637148a95adfe92790dfeab4a7022d337d2419d32"
       # The vaults' GENERATION_AUTHORITY_KEY, from /generate-generation (step
       # 4.7); the same string as the edge's COORDINATOR_AUTHORITY_KEY. Each boot
       # takes a generation, and backups count in the vault.
       - "--coordinator-authority-key"
-      - "TODO(G): the Cloud vault pair's GENERATION_AUTHORITY_KEY (step 4.7)"
+      - "1wO0nULeGDbGNjkrSD1wGGx+VEutQot1QPpnngR9/AE="
       # Counter version 2: each security change counted bound to its state.
       # Both Cloud vaults are made from a v2 image, so it's on from the first
       # release; without it broker H2 is open (runbook, "Ship order" 4).

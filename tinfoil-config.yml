@@ -76,9 +76,9 @@ volumes:
 
 containers:
   - name: coordinator
-    # fount-broker v0.13.0's coordinator: the release whose internal/policy/cloud.go
+    # fount-broker v0.14.0's coordinator: the release whose internal/policy/cloud.go
     # pins this coordinator, so the coordinator and Desktop's broker come from one tag.
-    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:24352a8b05db6f13ee2eda470a2762187dc712cb5950652a554223d0c4b3eff5"
+    image: "ghcr.io/fount-labs/fount-broker/coordinator@sha256:a34e17f10b1a4381e9085ab2e79decb49695e7982172708b44a96afc02b6c998"
     networks: [coordinator-out, internal]
     keys: [fount-link, job-signing, fount-client, transfer]
     attestation: true

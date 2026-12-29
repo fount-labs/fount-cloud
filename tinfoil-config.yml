@@ -16,7 +16,7 @@
 # DRAFT. Each value not known yet carries a TODO marker naming work G. The
 # release check greps for that marker and refuses a tag while one is left in
 # this file, comments included.
-cvm-version: 0.14.19 # https://github.com/tinfoilsh/cvmimage/releases/latest, no `v`
+cvm-version: 0.14.21 # https://github.com/tinfoilsh/cvmimage/releases/latest, no `v`
 cpus: 4
 memory: 16384
 
